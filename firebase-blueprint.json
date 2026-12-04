@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A user-owned AI conversation summary stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the conversation owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title of the conversation (1 to 120 characters)."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview of the latest message (up to 240 characters)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the message owner."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text or voice transcription (up to 50000 characters)."
+        },
+        "attachmentNames": {
+          "type": "string",
+          "description": "List of attached file display names (max 8)."
+        },
+        "attachmentKinds": {
+          "type": "string",
+          "description": "List of attached file kinds ('image', 'pdf', 'text') matching attachmentNames."
+        },
+        "voiceDurationSec": {
+          "type": "integer",
+          "description": "Optional duration in seconds when sent as a voice message."
+        },
+        "hasError": {
+          "type": "boolean",
+          "description": "Whether this model message represents an error notice."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "text",
+        "attachmentNames",
+        "attachmentKinds",
+        "hasError",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "User-scoped AI conversation headers."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Ordered messages belonging to a user conversation."
+    }
+  }
+}

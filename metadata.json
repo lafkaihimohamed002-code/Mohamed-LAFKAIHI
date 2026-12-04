@@ -1,0 +1,6 @@
+{
+  "name": "Lumen",
+  "description": "Assistant IA multimodal et vocal lumineux avec chat en streaming, messages vocaux, mode appel et synchronisation cloud.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

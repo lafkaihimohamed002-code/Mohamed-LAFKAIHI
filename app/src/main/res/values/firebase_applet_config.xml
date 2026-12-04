@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-lumen-4fd57935-d514-4312-944a-4178f4fe0153</string>
+    <string name="recaptcha_site_key" translatable="false">6LefLT8uAAAAAEvkJ-kBKk-Oju9NWNXLa7Qx6uFe</string>
+</resources>
